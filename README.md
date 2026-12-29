@@ -1,19 +1,29 @@
 # Sprite Isle
 
-Choose a pixel sprite, preview its animation, then tap **Let’s Go!** to start a Live Activity. The iPhone 18 Pro shows the sprite on the Dynamic Island. Press and hold to expand it and see its number. The same activity appears on the Lock Screen on iPhone and iPad.
+Open **Browse Pokémon → All**, search by name or number, and tap a sprite. The first launch lists **1,025 Pokémon**, **326 named alternate forms** and **7 additional icon IDs**. You need an internet connection to open the GitHub versions. The included Dratini works offline.
 
-[Verified simulator launch](https://github.com/rexziywbang/SpriteIsle/actions/runs/52549297840) · [Full-resolution iPhone 18 Pro screenshot](Docs/iPhone-18-Pro.png) · [Install on your iPhone](#launch-on-your-iphone)
+Tap **Let’s Go!** and go Home. On an iPhone with Dynamic Island, press and hold the island to see the number, then tap the sprite to change its pose. On iPad and other iPhones, use the Lock Screen.
 
-Xcode 27.1 built the **SpriteIsle** Debug scheme and launched it on iPhone 18 Pro with iOS 27.2. The run checked that the Live Activity extension was embedded. The screenshot shows the app’s own preview. Testing interactions on the system island still requires a separate check.
+[Launch on an iPhone](#launch-on-your-iphone) · [Simulator screenshot](Docs/iPhone-18-Pro.png) · [Background test](#what-happens-when-i-swipe-the-app-away)
+
+## What happens when I swipe the app away?
+
+The GIF loops in the open app. The system Live Activity holds a single pose between updates. iOS can keep displaying that pose after the app process stops. The app uses no background audio, location or polling. Apple limits [animation around updates to two seconds](https://developer.apple.com/documentation/widgetkit/animating-data-updates-in-widgets-and-live-activities) and a [Live Activity to eight hours](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities). A person or the system can dismiss it sooner.
+
+The [iPhone 16 Pro simulator test](https://github.com/rexziywbang/SpriteIsle/actions/runs/52559612787) on iOS 18.6 showed Dratini on the Home Screen, expanded the island, and swiped the app card away. XCTest confirmed the app had stopped and captured Dratini still visible four seconds later. The test also selected Bulbasaur online. This is a short simulator check. It does not verify a physical phone or an eight-hour session.
+
+| Expanded Dynamic Island | After force-quitting Sprite Isle |
+| :---: | :---: |
+| <img src="Docs/Expanded.png" width="235" alt="Expanded island with Dratini on the left and No. 147 on the right"> | <img src="Docs/AfterSwipe.png" width="235" alt="Dratini in the compact island on the Home Screen after closing Sprite Isle"> |
 
 ## Launch on the iPhone 18 Pro simulator
 
 Use a Mac with [Xcode 27 or later](https://developer.apple.com/xcode/system-requirements), Python 3, and an iOS 27 simulator runtime. Open Xcode once to finish setup. No external packages, backend, signing team or API key are needed for the simulator.
 
-1. With repository access, select **Code → Download ZIP** and unzip it, or clone with the GitHub CLI.
+1. Select **Code → Download ZIP** and unzip it, or clone the repository.
 
    ```sh
-   gh repo clone rexziywbang/SpriteIsle
+   git clone https://github.com/rexziywbang/SpriteIsle.git
    cd SpriteIsle
    ```
 
@@ -51,14 +61,14 @@ The deployment target is iOS and iPadOS 17. The source is ready for local develo
 
 The bundled [file index](App/RemoteIndex.json) references [this PokéAPI sprite revision](https://github.com/PokeAPI/sprites/tree/98a4cf94388cbe17071e060640be8a217a1c7a93/sprites/pokemon). It contains 1,358 numbered choices. The [PokéAPI name table](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/pokemon.csv) supplies 1,025 species and 326 alternate forms. Seven additional icon IDs have number labels. Files with suffixes such as `201-b.png` appear in the version picker. See the [included license](PokeAPI-LICENSE.md).
 
-All 1,025 species have a front GIF path. Some forms have only still versions or WebP. The app reads existing media from GitHub on demand using an in-memory cache. Opening remote sprites requires a connection, and availability depends on GitHub. The app never uploads imported files. Each decoded file is limited to 8 MiB, 512 × 512, 300 frames and 12 million decoded pixels.
+All 1,025 species have a front GIF path. In total, 1,343 numbered choices have GIFs. The other 15 have WebP or still image options. Every numbered choice has a PNG fallback if an animation cannot be decoded. The app reads existing media from GitHub on demand using an in-memory cache. Opening remote sprites requires a connection, and availability depends on GitHub. The app never uploads imported files. Each decoded file is limited to 8 MiB, 512 × 512, 300 frames and 12 million decoded pixels.
 
 To update the path snapshot, maintainers with Python 3 and an authenticated GitHub CLI can run `python3 Tools/index-sprites.py` from the project root and then `./check`. The tool reads Git tree metadata. Users need no GitHub token in the app.
 
 ## Checks and troubleshooting
 
 - `./check` validates the project and plist syntax, sprite decoding, search, remote ID and GIF path coverage, folder indexing and the encoded Live Activity payload on macOS.
-- [GitHub Actions](https://github.com/rexziywbang/SpriteIsle/actions/workflows/ios.yml) runs the checks, builds and launches the iPhone 18 Pro simulator, verifies that the extension is embedded, and saves a launch screenshot. An XCUITest then checks background state, takes Home Screen and app switcher screenshots and selects an online sprite. The screenshots are in the **Activity** artifact. You can also select **Run workflow** manually.
+- [GitHub Actions](https://github.com/rexziywbang/SpriteIsle/actions/workflows/ios.yml) runs the checks, builds and launches the iPhone 18 Pro simulator, verifies that the extension is embedded, and saves a launch screenshot. An XCUITest checks the sprite pixels in the compact island after going Home and again after swiping the app away. It waits for the app process to stop, relaunches it and tests starting a session with an online sprite. The screenshots are in the **Activity** artifact. You can also select **Run workflow** manually.
 - If `simctl` is missing, select full Xcode or set `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` in your shell with `export`. Install the iOS runtime in Xcode settings and create the iPhone 18 Pro in **Window → Devices and Simulators**. Check with `xcrun simctl list devices available`.
 - If the scripts lack execute permission after a ZIP transfer, run `chmod +x check build-and-launch`.
 - To verify the actual island, test on a signed iPhone with Live Activities enabled. Start, expand, tap, switch, then end the activity. Also check the reduced-width presentation with another Live Activity running.
