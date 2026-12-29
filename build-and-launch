@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Build and open Sprite Isle. Use --device 'iPhone 18 Pro' or a simulator UDID."""
+import argparse
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parent
+PREFERRED_MODEL = "iPhone 18 Pro"
+
+
+def run(*args, capture=False):
+    result = subprocess.run(args, cwd=ROOT, check=True, text=True,
+                            stdout=subprocess.PIPE if capture else None)
+    return result.stdout if capture else None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", help="Exact simulator name or UDID")
+    parser.add_argument("--screenshot", type=Path)
+    args = parser.parse_args()
+    developer = Path("/Applications/Xcode.app/Contents/Developer")
+    if developer.is_dir() and not os.environ.get("GITHUB_ACTIONS"):
+        os.environ.setdefault("DEVELOPER_DIR", str(developer))
+    if subprocess.call(["xcrun", "--find", "simctl"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL):
+        sys.exit("Install full Xcode and an iOS Simulator runtime. For iPhone 18 Pro, use Xcode 27 or later with iOS 27. Set DEVELOPER_DIR if Xcode is elsewhere.")
+
+    listing = json.loads(run("xcrun", "simctl", "list", "devices", "available", "--json", capture=True))
+    matches = []
+    for runtime, devices in listing["devices"].items():
+        if ".iOS-" not in runtime:
+            continue
+        version = tuple(map(int, re.findall(r"\d+", runtime.split(".iOS-")[-1])))
+        if version < (17,):
+            continue
+        for device in devices:
+            name = device["name"]
+            # The device type survives a simulator rename in Xcode.
+            model = device.get("deviceTypeIdentifier", "").split(".")[-1].replace("-", " ") or name
+            if args.device:
+                if args.device not in (name, model, device["udid"]):
+                    continue
+            elif not re.fullmatch(r"iPhone (14 Pro( Max)?|1[5-9]( (Pro( Max)?|Plus))?|Air)", model):
+                continue
+            priority = (model == PREFERRED_MODEL, device["state"] == "Booted", version, "Pro" in model)
+            matches.append((priority, device, model, version))
+    if not matches:
+        if args.device == PREFERRED_MODEL:
+            sys.exit("No iPhone 18 Pro simulator found. Add one with an iOS 27 runtime in Xcode’s Devices and Simulators window.")
+        sys.exit("No matching iOS 17+ simulator. Use --device with a name from xcrun simctl list devices available.")
+    _, device, model, version = max(matches, key=lambda pair: pair[0])
+    if not args.device and model != PREFERRED_MODEL:
+        print(f"{PREFERRED_MODEL} unavailable. Using {model} instead.", file=sys.stderr)
+    udid = device["udid"]
+    derived = ROOT / "DerivedData"
+    print(f"Building SpriteIsle for {model}, iOS {'.'.join(map(str, version))} ({udid})", flush=True)
+    run("xcodebuild", "-project", "SpriteIsle.xcodeproj", "-scheme", "SpriteIsle",
+        "-configuration", "Debug", "-derivedDataPath", str(derived), "-sdk", "iphonesimulator",
+        "-destination", "platform=iOS Simulator,id=" + udid, "build")
+    app = derived / "Build/Products/Debug-iphonesimulator/SpriteIsle.app"
+    with (app / "Info.plist").open("rb") as stream:
+        bundle = plistlib.load(stream)["CFBundleIdentifier"]
+    run("xcrun", "simctl", "bootstatus", udid, "-b")
+    if not os.environ.get("GITHUB_ACTIONS"):
+        run("open", "-a", "Simulator", "--args", "-CurrentDeviceUDID", udid)
+    run("xcrun", "simctl", "install", udid, str(app))
+    run("xcrun", "simctl", "launch", "--terminate-running-process", udid, bundle)
+    if args.screenshot:
+        time.sleep(2)
+        run("xcrun", "simctl", "io", udid, "screenshot", str(args.screenshot.resolve()))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (subprocess.CalledProcessError, OSError) as error:
+        sys.exit(f"Simulator launch failed: {error}")

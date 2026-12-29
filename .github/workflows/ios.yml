@@ -1,0 +1,38 @@
+name: iPhone 18 Pro
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'Docs/**'
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check sprite decoding and Live Activity payload
+        run: ./check
+      - name: Check Xcode targets and available simulators
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project SpriteIsle.xcodeproj
+          xcrun simctl list devices available
+      - name: Build, install and launch
+        run: ./build-and-launch --device 'iPhone 18 Pro' --screenshot launch.png
+      - name: Verify the embedded Live Activity extension
+        run: test -x DerivedData/Build/Products/Debug-iphonesimulator/SpriteIsle.app/PlugIns/SpriteIsland.appex/SpriteIsland
+      - name: Save the simulator screenshot
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iPhone-18-Pro
+          path: launch.png
+          if-no-files-found: error
+          retention-days: 7

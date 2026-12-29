@@ -1,0 +1,576 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01D9AA054845274AEEBE0371 /* IslandState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67DFE462CF1985511B329ED3 /* IslandState.swift */; };
+		07B69BC15421334963B10571 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 547BF5C28F3DDCADAAA1347B /* LibraryView.swift */; };
+		0BFC3D91015125B9FC3B8192 /* CompanionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0DDC680B928A9EAC6023BA /* CompanionView.swift */; };
+		1DB3F0BCF56F791BADD63D7F /* SpriteIsland.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 317FF0178AE24E3003A70E3F /* SpriteIsland.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2714254A97024C2C0551AF1C /* SpriteActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDDBBB4A38E1A5BA5FF860D /* SpriteActivity.swift */; };
+		2D95A2F6760E3FA3827D4B9B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 58934B3C349FFABAAB1BCB94 /* Foundation.framework */; };
+		3D93181077690188362562D6 /* SpriteActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDDBBB4A38E1A5BA5FF860D /* SpriteActivity.swift */; };
+		541F185B75CEA7E5213A6FB3 /* PokeAPI-LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = 6AB61975281E0E326E57FC61 /* PokeAPI-LICENSE.md */; };
+		594439FA5DF6824357E57194 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BE41D369BBA72C31340A5D /* Catalog.swift */; };
+		6EC6331012E3A668D335435A /* SpriteIsleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA72A5F34794D1BE366A6EA /* SpriteIsleApp.swift */; };
+		7113C48AFDE14C5F51992195 /* PixelArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E95662D832F0EF95EDE2A7 /* PixelArt.swift */; };
+		78CC8C733E06126CBBFE9401 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C33DA3040D0BA1ED80293A66 /* Assets.xcassets */; };
+		8ECEA067E9947ECEF90B0F59 /* Names.csv in Resources */ = {isa = PBXBuildFile; fileRef = 5B4811DA0BB70EC18EF3CC93 /* Names.csv */; };
+		928EE8506936DBE8A825F916 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 58934B3C349FFABAAB1BCB94 /* Foundation.framework */; };
+		9F7FD70058282FCD2F907A10 /* IslandState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67DFE462CF1985511B329ED3 /* IslandState.swift */; };
+		B24CD98AC4D1044FB96D1BD4 /* IslandSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7DC26593282D26132E767B0 /* IslandSession.swift */; };
+		BC37C61A06BF1F5DEC2C864A /* SpriteClip.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC54B8372AE0D62406400554 /* SpriteClip.swift */; };
+		BEAFE794566762EE60F98950 /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11575919A53A436D4D0F9357 /* Player.swift */; };
+		C6796ED47B358A3F182746E1 /* SpriteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB81F64DE2EA1119360300DE /* SpriteWidget.swift */; };
+		D959CCF2834BEBBCC176F249 /* 147.gif in Resources */ = {isa = PBXBuildFile; fileRef = 884A1654DD96F9068EB1F2FE /* 147.gif */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		382F1FD7CA03B71EF20A4350 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 99F5B701252158156CD69237 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 61B6DF17D5EF76ED0B41920A;
+			remoteInfo = SpriteIsland;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		52E024B45B9AC9B3921D5094 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1DB3F0BCF56F791BADD63D7F /* SpriteIsland.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		11575919A53A436D4D0F9357 /* Player.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
+		317FF0178AE24E3003A70E3F /* SpriteIsland.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpriteIsland.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		368EC799BC3DAD49B3C53C91 /* SpriteIsle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpriteIsle.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		37105C5C9DEA31B2BD38F412 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4BA72A5F34794D1BE366A6EA /* SpriteIsleApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpriteIsleApp.swift; sourceTree = "<group>"; };
+		547BF5C28F3DDCADAAA1347B /* LibraryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		58934B3C349FFABAAB1BCB94 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		5B4811DA0BB70EC18EF3CC93 /* Names.csv */ = {isa = PBXFileReference; includeInIndex = 1; path = Names.csv; sourceTree = "<group>"; };
+		67DFE462CF1985511B329ED3 /* IslandState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IslandState.swift; sourceTree = "<group>"; };
+		6AB61975281E0E326E57FC61 /* PokeAPI-LICENSE.md */ = {isa = PBXFileReference; includeInIndex = 1; path = "PokeAPI-LICENSE.md"; sourceTree = "<group>"; };
+		884A1654DD96F9068EB1F2FE /* 147.gif */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.gif; name = 147.gif; path = Art/147.gif; sourceTree = "<group>"; };
+		8CDCB1D172462B6F066B9AFD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9FDDBBB4A38E1A5BA5FF860D /* SpriteActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpriteActivity.swift; sourceTree = "<group>"; };
+		A4E95662D832F0EF95EDE2A7 /* PixelArt.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PixelArt.swift; sourceTree = "<group>"; };
+		C33DA3040D0BA1ED80293A66 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C7DC26593282D26132E767B0 /* IslandSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IslandSession.swift; sourceTree = "<group>"; };
+		CC54B8372AE0D62406400554 /* SpriteClip.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpriteClip.swift; sourceTree = "<group>"; };
+		E8BE41D369BBA72C31340A5D /* Catalog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		EB81F64DE2EA1119360300DE /* SpriteWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpriteWidget.swift; sourceTree = "<group>"; };
+		EC0DDC680B928A9EAC6023BA /* CompanionView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CompanionView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		15AE72C6B598B23E16E9993C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				928EE8506936DBE8A825F916 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		26EF131E588D86E3DC0C68A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D95A2F6760E3FA3827D4B9B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		16CE892FD26229CDACF60F6A /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				58934B3C349FFABAAB1BCB94 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		34450B76BB83175951CF69AE /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				67DFE462CF1985511B329ED3 /* IslandState.swift */,
+				9FDDBBB4A38E1A5BA5FF860D /* SpriteActivity.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		3A099760E3CA4EF23D3B7CB1 = {
+			isa = PBXGroup;
+			children = (
+				5FB60D679453E014F834ED43 /* Products */,
+				8FDBE5885A52CEAC88A2294A /* Frameworks */,
+				DC922E6CB2AB40947709BC54 /* App */,
+				EBDAF3EDEDEC20FBC2D00550 /* Island */,
+				34450B76BB83175951CF69AE /* Shared */,
+				6AB61975281E0E326E57FC61 /* PokeAPI-LICENSE.md */,
+			);
+			sourceTree = "<group>";
+		};
+		5FB60D679453E014F834ED43 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				368EC799BC3DAD49B3C53C91 /* SpriteIsle.app */,
+				317FF0178AE24E3003A70E3F /* SpriteIsland.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8FDBE5885A52CEAC88A2294A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				16CE892FD26229CDACF60F6A /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		DC922E6CB2AB40947709BC54 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E8BE41D369BBA72C31340A5D /* Catalog.swift */,
+				EC0DDC680B928A9EAC6023BA /* CompanionView.swift */,
+				C7DC26593282D26132E767B0 /* IslandSession.swift */,
+				547BF5C28F3DDCADAAA1347B /* LibraryView.swift */,
+				A4E95662D832F0EF95EDE2A7 /* PixelArt.swift */,
+				11575919A53A436D4D0F9357 /* Player.swift */,
+				CC54B8372AE0D62406400554 /* SpriteClip.swift */,
+				4BA72A5F34794D1BE366A6EA /* SpriteIsleApp.swift */,
+				37105C5C9DEA31B2BD38F412 /* Info.plist */,
+				C33DA3040D0BA1ED80293A66 /* Assets.xcassets */,
+				5B4811DA0BB70EC18EF3CC93 /* Names.csv */,
+				884A1654DD96F9068EB1F2FE /* 147.gif */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		EBDAF3EDEDEC20FBC2D00550 /* Island */ = {
+			isa = PBXGroup;
+			children = (
+				EB81F64DE2EA1119360300DE /* SpriteWidget.swift */,
+				8CDCB1D172462B6F066B9AFD /* Info.plist */,
+			);
+			name = Island;
+			path = Island;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		61B6DF17D5EF76ED0B41920A /* SpriteIsland */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 424A6D997A6B57594AD25E87 /* Build configuration list for PBXNativeTarget "SpriteIsland" */;
+			buildPhases = (
+				BFE4A97F2081767A87728108 /* Sources */,
+				15AE72C6B598B23E16E9993C /* Frameworks */,
+				00534C3291E909FB480B59AB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SpriteIsland;
+			productName = SpriteIsland;
+			productReference = 317FF0178AE24E3003A70E3F /* SpriteIsland.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C09D88ED2FBE00A122311E43 /* SpriteIsle */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 909C8B56EB6FD2008BBD6F5A /* Build configuration list for PBXNativeTarget "SpriteIsle" */;
+			buildPhases = (
+				6D9270E24839128493C1375E /* Sources */,
+				26EF131E588D86E3DC0C68A2 /* Frameworks */,
+				A6D1A8C8584A40D8671F1E53 /* Resources */,
+				52E024B45B9AC9B3921D5094 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3538917CCF0F2377B6B5EA78 /* PBXTargetDependency */,
+			);
+			name = SpriteIsle;
+			productName = SpriteIsle;
+			productReference = 368EC799BC3DAD49B3C53C91 /* SpriteIsle.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		99F5B701252158156CD69237 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 8E2174FEA5424B718CBBD6EE /* Build configuration list for PBXProject "SpriteIsle" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3A099760E3CA4EF23D3B7CB1;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5FB60D679453E014F834ED43 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C09D88ED2FBE00A122311E43 /* SpriteIsle */,
+				61B6DF17D5EF76ED0B41920A /* SpriteIsland */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00534C3291E909FB480B59AB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6D1A8C8584A40D8671F1E53 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				78CC8C733E06126CBBFE9401 /* Assets.xcassets in Resources */,
+				8ECEA067E9947ECEF90B0F59 /* Names.csv in Resources */,
+				D959CCF2834BEBBCC176F249 /* 147.gif in Resources */,
+				541F185B75CEA7E5213A6FB3 /* PokeAPI-LICENSE.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6D9270E24839128493C1375E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				594439FA5DF6824357E57194 /* Catalog.swift in Sources */,
+				0BFC3D91015125B9FC3B8192 /* CompanionView.swift in Sources */,
+				B24CD98AC4D1044FB96D1BD4 /* IslandSession.swift in Sources */,
+				07B69BC15421334963B10571 /* LibraryView.swift in Sources */,
+				7113C48AFDE14C5F51992195 /* PixelArt.swift in Sources */,
+				BEAFE794566762EE60F98950 /* Player.swift in Sources */,
+				BC37C61A06BF1F5DEC2C864A /* SpriteClip.swift in Sources */,
+				6EC6331012E3A668D335435A /* SpriteIsleApp.swift in Sources */,
+				9F7FD70058282FCD2F907A10 /* IslandState.swift in Sources */,
+				2714254A97024C2C0551AF1C /* SpriteActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BFE4A97F2081767A87728108 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6796ED47B358A3F182746E1 /* SpriteWidget.swift in Sources */,
+				01D9AA054845274AEEBE0371 /* IslandState.swift in Sources */,
+				3D93181077690188362562D6 /* SpriteActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3538917CCF0F2377B6B5EA78 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SpriteIsland;
+			target = 61B6DF17D5EF76ED0B41920A /* SpriteIsland */;
+			targetProxy = 382F1FD7CA03B71EF20A4350 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		471BB909307CF461C4AA7E4F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Island/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sprite Island";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).Island";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9100592F0DD1CE3166C02792 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sprite Isle";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A7825F5639F388362239226C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Island/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sprite Island";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).Island";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B486531E6C226F1A05F034D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = edu.personal.SpriteIsle;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C437DB1E067521FD77E5CD9E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sprite Isle";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DAC089EDB1DFD445F9AAAB64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = edu.personal.SpriteIsle;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		424A6D997A6B57594AD25E87 /* Build configuration list for PBXNativeTarget "SpriteIsland" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				471BB909307CF461C4AA7E4F /* Release */,
+				A7825F5639F388362239226C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8E2174FEA5424B718CBBD6EE /* Build configuration list for PBXProject "SpriteIsle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B486531E6C226F1A05F034D5 /* Debug */,
+				DAC089EDB1DFD445F9AAAB64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		909C8B56EB6FD2008BBD6F5A /* Build configuration list for PBXNativeTarget "SpriteIsle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9100592F0DD1CE3166C02792 /* Release */,
+				C437DB1E067521FD77E5CD9E /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 99F5B701252158156CD69237 /* Project object */;
+}
