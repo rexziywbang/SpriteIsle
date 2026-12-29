@@ -1,0 +1,31 @@
+name: Verify Live Activity
+on:
+  workflow_dispatch:
+  push:
+    branches: [verify-background]
+permissions:
+  contents: read
+jobs:
+  background:
+    runs-on: xcode-27
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Exercise the app and system UI
+        run: |
+          ./check
+          xcodebuild -version
+          xcodebuild test -project SpriteIsle.xcodeproj -scheme SpriteIsle \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=latest' \
+            -parallel-testing-enabled NO -derivedDataPath DerivedData -resultBundlePath Result.xcresult
+      - name: Export screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path Result.xcresult --output-path Screenshots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: Activity
+          path: Screenshots
+          retention-days: 7
