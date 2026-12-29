@@ -5,7 +5,7 @@ struct LibraryView: View {
     let player: Player
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
-    @State private var showAll = false
+    @State private var showAll = true
     @State private var importFolder = false
     @State private var importSprites = false
     @State private var importNumber: Int?
@@ -44,28 +44,28 @@ struct LibraryView: View {
                     }
                     .font(.footnote)
                 } else {
-                    Text("Select the unzipped PokeAPI sprites folder in Files, or add numbered GIF, PNG and WebP files.")
+                    Text("Tap any Pokémon to load its sprite from GitHub. Add your own files for offline use.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 Picker("Filter", selection: $showAll) {
-                    Text("Ready (\(player.catalog.numbers.count))").tag(false)
-                    Text("All").tag(true)
+                    Text("All (\(player.catalog.allNumbers.count))").tag(true)
+                    Text("On device (\(player.catalog.numbers.count))").tag(false)
                 }
                 .pickerStyle(.segmented)
-                let numbers = player.catalog.search(query, includeMissing: showAll)
+                let numbers = player.catalog.search(query, includeOnline: showAll)
                 if numbers.isEmpty {
                     ContentUnavailableView {
                         Label("No sprites found", systemImage: "magnifyingglass")
                     } description: {
-                        Text("Search by name or number, or switch to All to add a sprite.")
+                        Text("Search by name or number, or switch to All to browse online.")
                     }
                 } else {
                     ScrollView {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 10)], spacing: 10) {
                             ForEach(numbers, id: \.self) { number in
-                                let file = player.catalog.files[number]?.first
+                                let file = player.catalog.first(number)
                                 Button {
                                     if let file {
                                         Task {
@@ -79,9 +79,16 @@ struct LibraryView: View {
                                 } label: {
                                     LibraryTile(number: number, file: file, current: player.selected.number == number)
                                 }
+                                .contextMenu {
+                                    Button("Add my own file") {
+                                        importNumber = number
+                                        importSprites = true
+                                    }
+                                }
                                 .buttonStyle(.plain)
                                 .disabled(player.busy)
                                 .accessibilityLabel("\(file == nil ? "Add" : "Choose") \(Catalog.name(number)), number \(number)")
+                                .accessibilityIdentifier("sprite-\(number)")
                             }
                         }
                         .padding(.vertical, 3)
@@ -97,7 +104,6 @@ struct LibraryView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
             .tint(.actionBlue)
-            .onAppear { showAll = player.catalog.numbers.count == 1 }
             .fileImporter(isPresented: $importFolder, allowedContentTypes: [.folder]) { result in
                 switch result {
                 case .success(let url):
@@ -170,7 +176,7 @@ private struct LibraryTile: View {
             image = nil
             unavailable = false
             guard let file else { return }
-            let thumb = await Task.detached(priority: .utility) { file.thumbnail() }.value
+            let thumb = await file.loadThumbnail()
             if !Task.isCancelled {
                 image = thumb
                 unavailable = thumb == nil
@@ -186,8 +192,8 @@ struct HelpView: View {
         NavigationStack {
             List {
                 Section("Choose a Pokémon") {
-                    Text("Open Browse Pokémon and choose Add folder. Select your unzipped PokeAPI sprites folder, or a single game folder. Keep the folder in Files so your sprites stay available.")
-                    Text("Ready shows playable sprites. In All, tap a plus to assign a file to that Pokémon. Swipe on the main screen to switch sprites. If you have multiple versions, choose one under the name.")
+                    Text("Open Browse Pokémon and tap a name. Sprites load from PokéAPI’s GitHub repository. Swipe the main sprite to switch, or tap the version below its name to choose a different style.")
+                    Text("Use On device to see local sprites. Touch and hold a Pokémon to assign your own file, or add a folder of numbered files.")
                 }
                 Section("On the island") {
                     Text("Tap the black preview to expand it. The animation loops inside Sprite Isle.")
@@ -195,7 +201,7 @@ struct HelpView: View {
                     Text("iOS controls the timing and duration of Live Activities. The sprite holds a pose between updates. Return to Sprite Isle to switch or end the activity.")
                 }
                 Section("Library") {
-                    Text("The starter is a pixel adaptation of the Dratini reference. Names and form identifiers come from PokéAPI. Sprite Isle reads your files locally.")
+                    Text("The starter is a pixel adaptation of the Dratini reference. Names and form identifiers come from PokéAPI. The online gallery requests images directly from GitHub. Your own files stay on your device.")
                     if let url = Bundle.main.url(forResource: "PokeAPI-LICENSE", withExtension: "md"),
                        let notice = try? String(contentsOf: url, encoding: .utf8) {
                         DisclosureGroup("PokéAPI credits") {
@@ -208,6 +214,48 @@ struct HelpView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
+        }
+    }
+}
+
+struct VersionView: View {
+    let player: Player
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+
+    var body: some View {
+        NavigationStack {
+            let rows = player.variants.filter { query.isEmpty || $0.label.localizedCaseInsensitiveContains(query) }
+            List(rows) { file in
+                Button {
+                    Task {
+                        await player.select(file)
+                        if player.problem == nil { dismiss() }
+                    }
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: file == player.selected ? "checkmark.circle.fill" :
+                                file.url.isFileURL ? "folder" : "cloud")
+                            .foregroundStyle(Color.actionBlue)
+                        Text(file.label)
+                            .foregroundStyle(Color.ink)
+                        Spacer()
+                        Text(file.url.pathExtension.uppercased())
+                            .font(.caption2.monospaced())
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .disabled(player.busy)
+            }
+            .overlay { if player.busy { ProgressView().padding().background(.regularMaterial, in: Capsule()) } }
+            .navigationTitle(Catalog.name(player.selected.number))
+            .searchable(text: $query, prompt: "Game, form or style")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+            .alert("Version unavailable", isPresented: Binding(
+                get: { player.problem != nil }, set: { if !$0 { player.problem = nil } }
+            )) { Button("OK") { player.problem = nil } } message: { Text(player.problem ?? "") }
         }
     }
 }

@@ -36,6 +36,25 @@ struct Smoke {
         let decoded = try JSONDecoder().decode(IslandState.self, from: payload)
         precondition(decoded == state && payload.count < 4096)
 
+        let fresh = Catalog()
+        let online = SpriteLibrary.shared
+        precondition(fresh.numbers == [147] && fresh.allNumbers.count >= 1351)
+        precondition(Set(Catalog.names.keys).isSubset(of: SpriteLibrary.numbers))
+        precondition(fresh.allNumbers.allSatisfy { fresh.first($0)?.number == $0 })
+        precondition(fresh.search("pikachu", includeOnline: true).first == 25)
+        precondition(fresh.search("pikachu", includeOnline: false).isEmpty)
+        precondition(fresh.first(147)?.url == Catalog.demo)
+        precondition(fresh.versions(201).contains { $0.url.lastPathComponent == "201-b.png" })
+        precondition(fresh.versions(25).contains { $0.url.pathComponents.contains("shiny") })
+        precondition(fresh.first(10264)?.url.pathExtension == "webp")
+        for id in 1...1025 {
+            let file = online.first(id)!
+            precondition(file.url.host == "raw.githubusercontent.com")
+            precondition(file.url.lastPathComponent == "\(id).gif")
+            precondition(online.first(id, thumbnail: true)?.url.lastPathComponent == "\(id).png")
+        }
+        print("Indexed \(fresh.allNumbers.count) IDs. All 1,025 species have GIF choices and PNG thumbnails.")
+
         let manager = FileManager.default
         let base = manager.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? manager.removeItem(at: base) }
@@ -58,9 +77,9 @@ struct Smoke {
             precondition(catalog.numbers == [25, 147, 1025, 10001, 60000])
             precondition(catalog.files[147]?.first?.label == "Showdown")
             precondition(catalog.files[147]!.contains { $0.label.contains("Shiny") })
-            precondition(catalog.search("#0147", includeMissing: false) == [147])
-            precondition(catalog.search("DrAtiNi", includeMissing: false) == [147])
-            precondition(catalog.search("Bulbasaur", includeMissing: true).first == 1)
+            precondition(catalog.search("#0147", includeOnline: false) == [147])
+            precondition(catalog.search("DrAtiNi", includeOnline: false) == [147])
+            precondition(catalog.search("Bulbasaur", includeOnline: true).first == 1)
             for value in catalog.numbers {
                 let file = catalog.files[value]!.first!
                 precondition(file.thumbnail() != nil)

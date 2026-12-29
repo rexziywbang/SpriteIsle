@@ -15,7 +15,9 @@ struct SpriteFile: Equatable, Identifiable {
         } else {
             path = Array(path.suffix(1))
         }
-        let parts = path.filter { $0 != "versions" && $0 != "other" && !$0.hasPrefix("generation-") }
+        var parts = path.filter { $0 != "versions" && $0 != "other" && !$0.hasPrefix("generation-") }
+        let form = url.deletingPathExtension().lastPathComponent.dropFirst(String(number).count)
+        if !form.isEmpty { parts.insert(String(form.drop(while: { $0 == "-" })), at: 0) }
         return parts.isEmpty ? "Default" : parts.joined(separator: " · ").replacingOccurrences(of: "-", with: " ").capitalized
     }
 
@@ -40,6 +42,10 @@ struct SpriteFile: Equatable, Identifiable {
 
     func thumbnail() -> CGImage? {
         guard let image = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        return Self.thumbnail(from: image)
+    }
+
+    static func thumbnail(from image: CGImageSource) -> CGImage? {
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceThumbnailMaxPixelSize: 96
@@ -72,11 +78,21 @@ struct Catalog {
         numbers = [147]
     }
 
+    private(set) var allNumbers = SpriteLibrary.numbers.union([147]).sorted()
+
+    func first(_ number: Int) -> SpriteFile? {
+        files[number]?.first ?? SpriteLibrary.shared.first(number)
+    }
+
+    func versions(_ number: Int) -> [SpriteFile] {
+        (files[number] ?? []) + SpriteLibrary.shared.versions(number)
+    }
+
     static func name(_ id: Int) -> String { names[id] ?? "Sprite \(id)" }
 
-    func search(_ text: String, includeMissing: Bool) -> [Int] {
+    func search(_ text: String, includeOnline: Bool) -> [Int] {
         let query = text.trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: "#")))
-        let ids = includeMissing ? Set(Self.names.keys).union(numbers).sorted() : numbers
+        let ids = includeOnline ? allNumbers : numbers
         guard !query.isEmpty else { return ids }
         let digits = Int(query).map(String.init)
         return ids.filter { id in
@@ -106,6 +122,7 @@ struct Catalog {
             _ = catalog.add(url)
         }
         catalog.numbers = catalog.files.keys.sorted()
+        catalog.allNumbers = SpriteLibrary.numbers.union(catalog.numbers).sorted()
         for number in catalog.numbers {
             var ranked = catalog.files[number]!.map { ($0.preference, $0) }
             ranked.sort { lhs, rhs in lhs.0 == rhs.0 ? lhs.1.url.path < rhs.1.url.path : lhs.0 < rhs.0 }
@@ -136,5 +153,6 @@ struct Catalog {
         files[file.number, default: []].removeAll { $0.id == file.id }
         files[file.number, default: []].insert(file, at: 0)
         numbers = files.keys.sorted()
+        allNumbers = SpriteLibrary.numbers.union(numbers).sorted()
     }
 }
