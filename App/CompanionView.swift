@@ -6,6 +6,7 @@ struct CompanionView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var expanded = false
     @State private var showingLibrary = false
+    @State private var showingVersions = false
     @State private var showingHelp = false
     @State private var frame = 0
 
@@ -40,9 +41,9 @@ struct CompanionView: View {
         .foregroundStyle(Color.ink)
         .buttonStyle(.plain)
         .task { await player.restore() }
-        .task(id: PlaybackKey(url: player.selected.url, paused: reduceMotion || phase != .active || showingLibrary || showingHelp)) {
+        .task(id: PlaybackKey(url: player.selected.url, paused: reduceMotion || phase != .active || showingLibrary || showingVersions || showingHelp)) {
             frame = 0
-            guard !reduceMotion, phase == .active, !showingLibrary, !showingHelp,
+            guard !reduceMotion, phase == .active, !showingLibrary, !showingVersions, !showingHelp,
                   let frames = player.clip?.frames, frames.count > 1 else { return }
             while !Task.isCancelled {
                 do { try await Task.sleep(for: .seconds(frames[frame % frames.count].duration)) }
@@ -54,9 +55,10 @@ struct CompanionView: View {
             if value == .active { player.refresh() }
         }
         .sheet(isPresented: $showingLibrary) { LibraryView(player: player) }
+        .sheet(isPresented: $showingVersions) { VersionView(player: player) }
         .sheet(isPresented: $showingHelp) { HelpView() }
         .alert("Sprite Isle", isPresented: Binding(
-            get: { player.problem != nil && !showingLibrary },
+            get: { player.problem != nil && !showingLibrary && !showingVersions },
             set: { if !$0 { player.problem = nil } }
         )) { Button("OK") { player.problem = nil } } message: { Text(player.problem ?? "") }
     }
@@ -141,13 +143,8 @@ struct CompanionView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.45)
             if player.variants.count > 1 {
-                Menu {
-                    ForEach(player.variants) { file in
-                        Button { Task { await player.select(file) } } label: {
-                            if file == player.selected { Label(file.label, systemImage: "checkmark") }
-                            else { Text(file.label) }
-                        }
-                    }
+                Button {
+                    showingVersions = true
                 } label: {
                     HStack {
                         Text(player.selected.label).lineLimit(1)
@@ -171,13 +168,13 @@ struct CompanionView: View {
 
     private func advance(_ step: Int) {
         guard !player.busy else { return }
-        if player.catalog.numbers.count == 1 { showingLibrary = true }
+        if player.catalog.allNumbers.count == 1 { showingLibrary = true }
         else { Task { await player.step(step) } }
     }
 
     private func arrow(_ amount: Int) -> some View {
         Button { advance(amount) } label: { PixelArrow(left: amount < 0) }
-            .accessibilityLabel(player.catalog.numbers.count == 1 ? "Browse Pokémon" : amount < 0 ? "Previous sprite" : "Next sprite")
+            .accessibilityLabel(player.catalog.allNumbers.count == 1 ? "Browse Pokémon" : amount < 0 ? "Previous sprite" : "Next sprite")
     }
 
     private var action: some View {
@@ -198,6 +195,7 @@ struct CompanionView: View {
                 .background(Capsule().fill(Color(red: 0.13, green: 0.15, blue: 0.59)).offset(y: 4))
             }
             .disabled(player.busy || player.clip == nil)
+            .accessibilityIdentifier(player.isLive ? "end-activity" : "start-activity")
             if let live = player.live {
                 HStack(spacing: 6) {
                     Circle().fill(.green).frame(width: 8, height: 8)
@@ -223,7 +221,7 @@ struct CompanionView: View {
                     .background(Color.ink, in: RoundedRectangle(cornerRadius: 13))
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Browse Pokémon").font(.system(.headline, design: .rounded, weight: .bold))
-                    Text(player.catalog.numbers.count == 1 ? "Search or add a sprite folder" : "\(player.catalog.numbers.count) sprites available")
+                    Text("\(player.catalog.allNumbers.count) Pokémon and forms")
                         .font(.system(.footnote, design: .rounded))
                         .foregroundStyle(Color.ink.opacity(0.75))
                 }
@@ -234,6 +232,7 @@ struct CompanionView: View {
             .background(.white.opacity(0.65), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
         .disabled(player.busy)
+        .accessibilityIdentifier("browse-sprites")
     }
 }
 

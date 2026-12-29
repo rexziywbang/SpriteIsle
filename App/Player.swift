@@ -16,10 +16,11 @@ final class Player {
 
     var live: IslandState? { session.current }
     var isLive: Bool { live?.number == selected.number && selected.url.path == liveSource }
-    var variants: [SpriteFile] { catalog.files[selected.number] ?? [] }
+    private(set) var variants: [SpriteFile] = []
 
     init() {
         clip = try? selected.clip()
+        variants = catalog.versions(147)
     }
 
     func restore() async {
@@ -57,7 +58,7 @@ final class Player {
             catalog = listing
             let number = defaults.integer(forKey: "selectedNumber")
             let last = defaults.string(forKey: "selectedPath")
-            let options = listing.files[number] ?? listing.files[147]!
+            let options = listing.versions(listing.first(number) == nil ? 147 : number)
             let choice = restoring ? options.first { $0.url.path == last } : nil
             await load(choice ?? options[0], allowFallback: true)
         } catch {
@@ -74,33 +75,39 @@ final class Player {
     }
 
     private func load(_ file: SpriteFile, allowFallback: Bool = false) async {
-        let alternatives = allowFallback ? (catalog.files[file.number] ?? []).filter { $0 != file } : []
+        let versions = catalog.versions(file.number)
+        let alternatives = allowFallback ? Array(versions.filter { $0 != file }.prefix(3)) : []
         do {
             let (source, decoded) = try await Task.detached(priority: .userInitiated) {
                 do {
-                    return (file, try file.clip())
+                    return (file, try await file.loadClip())
                 } catch {
-                    // A large or unreadable animation shouldn't hide a usable alternate sprite.
+                    // Skip broken or oversized files, without retrying an offline host.
+                    if let network = error as? URLError, network.code != .badServerResponse {
+                        throw network
+                    }
                     for alternate in alternatives {
-                        if let clip = try? alternate.clip() { return (alternate, clip) }
+                        if let clip = try? await alternate.loadClip() { return (alternate, clip) }
                     }
                     throw error
                 }
             }.value
+            variants = versions
             selected = source
             clip = decoded
             defaults.set(source.number, forKey: "selectedNumber")
             defaults.set(source.url.path, forKey: "selectedPath")
         } catch {
-            problem = error.localizedDescription
+            problem = file.url.isFileURL ? error.localizedDescription :
+                "Couldn’t open \(Catalog.name(file.number)) from GitHub. Check your connection or choose On device in Browse Pokémon."
         }
     }
 
     func step(_ amount: Int) async {
-        let numbers = catalog.numbers
+        let numbers = catalog.allNumbers
         guard let index = numbers.firstIndex(of: selected.number), numbers.count > 1 else { return }
         let target = numbers[(index + amount + numbers.count) % numbers.count]
-        if let file = catalog.files[target]?.first { await select(file, allowFallback: true) }
+        if let file = catalog.first(target) { await select(file, allowFallback: true) }
     }
 
     func add(_ urls: [URL], as number: Int?) async {

@@ -8,13 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		01D9AA054845274AEEBE0371 /* IslandState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67DFE462CF1985511B329ED3 /* IslandState.swift */; };
-		03A68710B456DE42CEF8B643 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2A7F8CCBB78E12FE15CF0C64 /* Foundation.framework */; };
 		07B69BC15421334963B10571 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 547BF5C28F3DDCADAAA1347B /* LibraryView.swift */; };
 		0BFC3D91015125B9FC3B8192 /* CompanionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0DDC680B928A9EAC6023BA /* CompanionView.swift */; };
 		1DB3F0BCF56F791BADD63D7F /* SpriteIsland.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 317FF0178AE24E3003A70E3F /* SpriteIsland.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2714254A97024C2C0551AF1C /* SpriteActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDDBBB4A38E1A5BA5FF860D /* SpriteActivity.swift */; };
 		2D95A2F6760E3FA3827D4B9B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 58934B3C349FFABAAB1BCB94 /* Foundation.framework */; };
 		3D93181077690188362562D6 /* SpriteActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDDBBB4A38E1A5BA5FF860D /* SpriteActivity.swift */; };
+		45454402E4D02C3CAA24D237 /* SpriteLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F1224F60BF0E7CFEFFBEE55 /* SpriteLibrary.swift */; };
 		541F185B75CEA7E5213A6FB3 /* PokeAPI-LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = 6AB61975281E0E326E57FC61 /* PokeAPI-LICENSE.md */; };
 		594439FA5DF6824357E57194 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BE41D369BBA72C31340A5D /* Catalog.swift */; };
 		6EC6331012E3A668D335435A /* SpriteIsleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA72A5F34794D1BE366A6EA /* SpriteIsleApp.swift */; };
@@ -23,6 +23,7 @@
 		8ECEA067E9947ECEF90B0F59 /* Names.csv in Resources */ = {isa = PBXBuildFile; fileRef = 5B4811DA0BB70EC18EF3CC93 /* Names.csv */; };
 		928EE8506936DBE8A825F916 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 58934B3C349FFABAAB1BCB94 /* Foundation.framework */; };
 		9F7FD70058282FCD2F907A10 /* IslandState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67DFE462CF1985511B329ED3 /* IslandState.swift */; };
+		A9F295D0D0EA2FD7A38824F2 /* RemoteIndex.json in Resources */ = {isa = PBXBuildFile; fileRef = DB7A674D58D861BD6019E6D0 /* RemoteIndex.json */; };
 		AA37728C72F12FD3EA477F2D /* LiveActivityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9D3027CA82DCF9F728A5CA /* LiveActivityTests.swift */; };
 		B24CD98AC4D1044FB96D1BD4 /* IslandSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7DC26593282D26132E767B0 /* IslandSession.swift */; };
 		BC37C61A06BF1F5DEC2C864A /* SpriteClip.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC54B8372AE0D62406400554 /* SpriteClip.swift */; };
@@ -64,7 +65,6 @@
 
 /* Begin PBXFileReference section */
 		11575919A53A436D4D0F9357 /* Player.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
-		2A7F8CCBB78E12FE15CF0C64 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		317FF0178AE24E3003A70E3F /* SpriteIsland.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpriteIsland.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		368EC799BC3DAD49B3C53C91 /* SpriteIsle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpriteIsle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		37105C5C9DEA31B2BD38F412 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -73,16 +73,18 @@
 		58934B3C349FFABAAB1BCB94 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		5B4811DA0BB70EC18EF3CC93 /* Names.csv */ = {isa = PBXFileReference; includeInIndex = 1; path = Names.csv; sourceTree = "<group>"; };
 		67DFE462CF1985511B329ED3 /* IslandState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IslandState.swift; sourceTree = "<group>"; };
-		6A7DB380C864EDE8C679551F /* SpriteIsleUITests */ = {isa = PBXFileReference; includeInIndex = 0; explicitFileType = wrapper.cfbundle; path = SpriteIsleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6A7DB380C864EDE8C679551F /* SpriteIsleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpriteIsleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6AB61975281E0E326E57FC61 /* PokeAPI-LICENSE.md */ = {isa = PBXFileReference; includeInIndex = 1; path = "PokeAPI-LICENSE.md"; sourceTree = "<group>"; };
 		6B9D3027CA82DCF9F728A5CA /* LiveActivityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityTests.swift; sourceTree = "<group>"; };
 		884A1654DD96F9068EB1F2FE /* 147.gif */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.gif; name = 147.gif; path = Art/147.gif; sourceTree = "<group>"; };
 		8CDCB1D172462B6F066B9AFD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8F1224F60BF0E7CFEFFBEE55 /* SpriteLibrary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpriteLibrary.swift; sourceTree = "<group>"; };
 		9FDDBBB4A38E1A5BA5FF860D /* SpriteActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpriteActivity.swift; sourceTree = "<group>"; };
 		A4E95662D832F0EF95EDE2A7 /* PixelArt.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PixelArt.swift; sourceTree = "<group>"; };
 		C33DA3040D0BA1ED80293A66 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C7DC26593282D26132E767B0 /* IslandSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IslandSession.swift; sourceTree = "<group>"; };
 		CC54B8372AE0D62406400554 /* SpriteClip.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpriteClip.swift; sourceTree = "<group>"; };
+		DB7A674D58D861BD6019E6D0 /* RemoteIndex.json */ = {isa = PBXFileReference; includeInIndex = 1; path = RemoteIndex.json; sourceTree = "<group>"; };
 		E8BE41D369BBA72C31340A5D /* Catalog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
 		EB81F64DE2EA1119360300DE /* SpriteWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpriteWidget.swift; sourceTree = "<group>"; };
 		EC0DDC680B928A9EAC6023BA /* CompanionView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CompanionView.swift; sourceTree = "<group>"; };
@@ -109,7 +111,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				03A68710B456DE42CEF8B643 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,8 +120,6 @@
 		16CE892FD26229CDACF60F6A /* iOS */ = {
 			isa = PBXGroup;
 			children = (
-				58934B3C349FFABAAB1BCB94 /* Foundation.framework */,
-				2A7F8CCBB78E12FE15CF0C64 /* Foundation.framework */,
 			);
 			name = iOS;
 			sourceTree = "<group>";
@@ -153,7 +152,7 @@
 			children = (
 				368EC799BC3DAD49B3C53C91 /* SpriteIsle.app */,
 				317FF0178AE24E3003A70E3F /* SpriteIsland.appex */,
-				6A7DB380C864EDE8C679551F /* SpriteIsleUITests */,
+				6A7DB380C864EDE8C679551F /* SpriteIsleUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -190,6 +189,8 @@
 				C33DA3040D0BA1ED80293A66 /* Assets.xcassets */,
 				5B4811DA0BB70EC18EF3CC93 /* Names.csv */,
 				884A1654DD96F9068EB1F2FE /* 147.gif */,
+				8F1224F60BF0E7CFEFFBEE55 /* SpriteLibrary.swift */,
+				DB7A674D58D861BD6019E6D0 /* RemoteIndex.json */,
 			);
 			name = App;
 			path = App;
@@ -240,7 +241,7 @@
 			);
 			name = SpriteIsleUITests;
 			productName = SpriteIsleUITests;
-			productReference = 6A7DB380C864EDE8C679551F /* SpriteIsleUITests */;
+			productReference = 6A7DB380C864EDE8C679551F /* SpriteIsleUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		C09D88ED2FBE00A122311E43 /* SpriteIsle */ = {
@@ -314,6 +315,7 @@
 				8ECEA067E9947ECEF90B0F59 /* Names.csv in Resources */,
 				D959CCF2834BEBBCC176F249 /* 147.gif in Resources */,
 				541F185B75CEA7E5213A6FB3 /* PokeAPI-LICENSE.md in Resources */,
+				A9F295D0D0EA2FD7A38824F2 /* RemoteIndex.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -349,6 +351,7 @@
 				6EC6331012E3A668D335435A /* SpriteIsleApp.swift in Sources */,
 				9F7FD70058282FCD2F907A10 /* IslandState.swift in Sources */,
 				2714254A97024C2C0551AF1C /* SpriteActivity.swift in Sources */,
+				45454402E4D02C3CAA24D237 /* SpriteLibrary.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

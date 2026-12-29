@@ -2,8 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p .build/smoke
-cp App/Art/147.gif App/Names.csv .build/smoke/
+cp App/Art/147.gif App/Names.csv App/RemoteIndex.json .build/smoke/
 plutil -lint App/Info.plist Island/Info.plist SpriteIsle.xcodeproj/project.pbxproj
-xcrun --sdk macosx swiftc -parse-as-library App/Catalog.swift App/SpriteClip.swift \
+xcrun --sdk macosx swiftc -parse-as-library App/Catalog.swift App/SpriteLibrary.swift App/SpriteClip.swift \
     Shared/IslandState.swift Tests/Smoke.swift -o .build/smoke/check
 .build/smoke/check

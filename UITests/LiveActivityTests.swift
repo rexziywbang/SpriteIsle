@@ -17,8 +17,8 @@ final class LiveActivityTests: XCTestCase {
         }
 
         app.launch()
-        let start = app.buttons["LET’S GO!"]
-        let end = app.buttons["END ACTIVITY"]
+        let start = app.buttons["start-activity"]
+        let end = app.buttons["end-activity"]
         guard start.waitForExistence(timeout: 12) else {
             capture("Start missing")
             print(app.debugDescription)
@@ -79,6 +79,16 @@ final class LiveActivityTests: XCTestCase {
             app.launch()
             sleep(2)
             capture("11-Relaunch")
+            if end.exists { end.tap() }
         }
+        let browse = app.buttons["browse-sprites"]
+        guard browse.waitForExistence(timeout: 5) else { return XCTFail("Missing library") }
+        browse.tap()
+        let online = app.buttons["sprite-1"]
+        XCTAssertTrue(online.waitForExistence(timeout: 8))
+        online.tap()
+        let selected = app.staticTexts["Bulbasaur"]
+        XCTAssertTrue(selected.waitForExistence(timeout: 35))
+        XCTAssertTrue(browse.exists, "Selecting a remote sprite should dismiss the library.")
     }
 }
