@@ -241,7 +241,7 @@
 			name = SpriteIsleUITests;
 			productName = SpriteIsleUITests;
 			productReference = 6A7DB380C864EDE8C679551F /* SpriteIsleUITests */;
-tttproductType = "com.apple.product-type.bundle.ui-testing";
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		C09D88ED2FBE00A122311E43 /* SpriteIsle */ = {
 			isa = PBXNativeTarget;
