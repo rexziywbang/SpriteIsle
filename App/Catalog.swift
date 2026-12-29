@@ -88,6 +88,17 @@ struct Catalog {
         (files[number] ?? []) + SpriteLibrary.shared.versions(number)
     }
 
+    static func fallbackFiles(for file: SpriteFile, in versions: [SpriteFile]) -> [SpriteFile] {
+        // Some ride forms have WebP animations and an icon, but no standard PNG or GIF.
+        // Keep one small, front-facing still in reach if the decoder rejects an animation.
+        var choices = Array(versions.filter { $0 != file }.prefix(2))
+        if let png = SpriteLibrary.shared.first(file.number, thumbnail: true),
+           png != file, !choices.contains(png) {
+            choices.append(png)
+        }
+        return choices
+    }
+
     static func name(_ id: Int) -> String { names[id] ?? "Sprite \(id)" }
 
     func search(_ text: String, includeOnline: Bool) -> [Int] {

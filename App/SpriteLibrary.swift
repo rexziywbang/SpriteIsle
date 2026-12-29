@@ -25,8 +25,10 @@ struct SpriteLibrary: Decodable {
 
     func first(_ number: Int, thumbnail: Bool = false) -> SpriteFile? {
         guard let options = entries[String(number)], let first = options.first else { return nil }
-        if thumbnail, let png = options.first(where: { templates[$0] == "#.png" }) {
-            return file(number, template: png)
+        if thumbnail {
+            let png = options.first { templates[$0] == "#.png" }
+                ?? options.first { templates[$0].hasSuffix("/icons/#.png") }
+            if let png { return file(number, template: png) }
         }
         return file(number, template: first)
     }

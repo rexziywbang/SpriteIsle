@@ -76,7 +76,7 @@ final class Player {
 
     private func load(_ file: SpriteFile, allowFallback: Bool = false) async {
         let versions = catalog.versions(file.number)
-        let alternatives = allowFallback ? Array(versions.filter { $0 != file }.prefix(3)) : []
+        let alternatives = allowFallback ? Catalog.fallbackFiles(for: file, in: versions) : []
         do {
             let (source, decoded) = try await Task.detached(priority: .userInitiated) {
                 do {

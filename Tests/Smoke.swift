@@ -47,6 +47,13 @@ struct Smoke {
         precondition(fresh.versions(201).contains { $0.url.lastPathComponent == "201-b.png" })
         precondition(fresh.versions(25).contains { $0.url.pathComponents.contains("shiny") })
         precondition(fresh.first(10264)?.url.pathExtension == "webp")
+        for id in SpriteLibrary.numbers {
+            let thumbnail = online.first(id, thumbnail: true)!
+            precondition(thumbnail.url.lastPathComponent == "\(id).png")
+            let first = fresh.first(id)!
+            let options = [first] + Catalog.fallbackFiles(for: first, in: fresh.versions(id))
+            precondition(options.contains(thumbnail))
+        }
         for id in 1...1025 {
             let file = online.first(id)!
             precondition(file.url.host == "raw.githubusercontent.com")
