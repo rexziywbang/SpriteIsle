@@ -20,6 +20,10 @@ jobs:
           xcodebuild test -project SpriteIsle.xcodeproj -scheme SpriteIsle \
             -destination 'platform=iOS Simulator,name=iPhone 16 Pro,OS=18.6' \
             -parallel-testing-enabled NO -derivedDataPath DerivedData -resultBundlePath Result.xcresult
+      - name: Check widget system diagnostics
+        if: always()
+        run: |
+          xcrun simctl spawn booted log show --last 8m --style compact --predicate '(process == "SpriteIsland" OR eventMessage CONTAINS[c] "SpriteIsle" OR eventMessage CONTAINS[c] "SpriteIsland") AND (messageType == error OR messageType == fault)' | tail -100 || true
       - name: Export screenshots
         if: always()
         run: xcrun xcresulttool export attachments --path Result.xcresult --output-path Screenshots
