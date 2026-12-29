@@ -13,7 +13,7 @@ permissions:
 jobs:
   simulator:
     runs-on: xcode-27
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,15 +39,31 @@ jobs:
       - name: Exercise the Home screen, app switcher and online picker
         run: |
           udid=$(xcrun simctl list devices booted --json | python3 -c 'import sys,json; print(next(d["udid"] for group in json.load(sys.stdin)["devices"].values() for d in group if d["name"]=="iPhone 18 Pro"))')
+          set -o pipefail
           xcodebuild test -project SpriteIsle.xcodeproj -scheme SpriteIsle \
             -destination "platform=iOS Simulator,id=$udid" -parallel-testing-enabled NO \
-            -derivedDataPath DerivedData -resultBundlePath Result.xcresult
+            -derivedDataPath DerivedData -resultBundlePath Result.xcresult | while IFS= read -r line; do
+              printf '%s\n' "$line"
+              case "$line" in
+                *"Sprite Isle / 03-Background /"*) xcrun simctl io "$udid" screenshot Home.png || true ;;
+                *"Sprite Isle / 10-AfterSwipe /"*) xcrun simctl io "$udid" screenshot AfterSwipe.png || true ;;
+              esac
+            done
+      - name: Check widget diagnostics
+        if: failure()
+        run: |
+          xcrun simctl spawn booted log show --last 10m --style compact \
+            --predicate '(process == "SpriteIsland" OR process == "liveactivitiesd" OR eventMessage CONTAINS[c] "SpriteIsle" OR eventMessage CONTAINS[c] "LiveActivity") AND (messageType == error OR messageType == fault)' | tail -100 || true
       - name: Export test screenshots
         if: always()
         run: |
           if [ -d Result.xcresult ]; then
             xcrun xcresulttool export attachments --path Result.xcresult --output-path Screenshots
           fi
+          mkdir -p Screenshots
+          for image in Home.png AfterSwipe.png; do
+            if [ -f "$image" ]; then mv "$image" Screenshots; fi
+          done
       - name: Save Live Activity evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -4,6 +4,8 @@ import AppIntents
 
 struct SpriteAttributes: ActivityAttributes {
     typealias ContentState = IslandState
+    // Stable across pose changes and switches within the same Live Activity.
+    var sessionID = UUID()
 }
 
 struct PlaySpriteIntent: LiveActivityIntent {

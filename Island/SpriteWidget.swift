@@ -5,6 +5,10 @@ import SwiftUI
 import WidgetKit
 
 @main
+struct IslandWidgets: WidgetBundle {
+    var body: some Widget { SpriteWidget() }
+}
+
 struct SpriteWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SpriteAttributes.self) { context in
@@ -15,14 +19,17 @@ struct SpriteWidget: Widget {
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
             DynamicIsland {
-                DynamicIslandExpandedRegion(.bottom) {
-                    ExpandedSprite(state: context.state)
-                        .padding(.horizontal, 12)
+                DynamicIslandExpandedRegion(.leading) {
+                    PlaySpriteButton(state: context.state)
+                }
+                DynamicIslandExpandedRegion(.trailing) {
+                    SpriteNumber(state: context.state)
+                        .frame(height: 44)
                 }
             } compactLeading: {
                 CompactSprite(state: context.state, size: 23)
             } compactTrailing: {
-                EmptyView()
+                Color.clear.frame(width: 1, height: 1)
             } minimal: {
                 CompactSprite(state: context.state, size: 21)
             }
@@ -56,7 +63,7 @@ private struct AdaptiveSprite: View {
     let size: CGFloat
 
     var body: some View {
-        // Leave room for the bounce when other Live Activities share the island.
+        // Keep the sprite inside the narrower region when the island is shared.
         IslandSprite(state: state, size: limited ? 20 : size)
     }
 }
@@ -67,19 +74,36 @@ private struct ExpandedSprite: View {
 
     var body: some View {
         HStack {
-            Button(intent: PlaySpriteIntent()) {
-                IslandSprite(state: state, size: 33)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Play sprite \(state.number)")
+            PlaySpriteButton(state: state)
             Spacer()
-            Text(state.label)
-                .font(.system(.subheadline, design: .rounded, weight: .bold))
-                .foregroundStyle(.white)
-                .lineLimit(1)
+            SpriteNumber(state: state)
         }
+    }
+}
+
+private struct PlaySpriteButton: View {
+    let state: IslandState
+
+    var body: some View {
+        Button(intent: PlaySpriteIntent()) {
+            IslandSprite(state: state, size: 32)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Play sprite \(state.number)")
+    }
+}
+
+private struct SpriteNumber: View {
+    let state: IslandState
+
+    var body: some View {
+        Text(verbatim: state.label)
+            .font(.system(size: 14, weight: .bold, design: .rounded))
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
     }
 }
 
@@ -88,21 +112,20 @@ private struct IslandSprite: View {
     let size: CGFloat
 
     var body: some View {
-        // A single ActivityKit update per tap. WidgetKit controls the transition.
-        ZStack {
-            ForEach(state.poses.indices, id: \.self) { index in
-                if let image = UIImage(data: state.poses[index]) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .interpolation(.none)
-                        .scaledToFit()
-                        .opacity(index == state.pose ? 1 : 0)
-                }
-            }
+        // Give WidgetKit a single small, predecoded frame per update.
+        if state.poses.indices.contains(state.pose),
+           let image = UIImage(data: state.poses[state.pose], scale: 2) {
+            Image(uiImage: image)
+                .renderingMode(.original)
+                .resizable()
+                .interpolation(.none)
+                .scaledToFit()
+                .frame(width: size, height: size)
+                .accessibilityLabel("Sprite \(state.number)")
+        } else {
+            Image(systemName: "sparkles")
+                .foregroundStyle(.white)
+                .frame(width: size, height: size)
         }
-        .frame(width: size, height: size)
-        .offset(y: state.beat.isMultiple(of: 2) ? 0 : -2)
-        .animation(.easeInOut(duration: 0.16).repeatCount(5, autoreverses: true), value: state.beat)
-        .accessibilityLabel("Sprite \(state.number)")
     }
 }

@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 
 final class LiveActivityTests: XCTestCase {
     @MainActor
@@ -6,7 +7,13 @@ final class LiveActivityTests: XCTestCase {
         let app = XCUIApplication()
         let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         func capture(_ name: String) {
-            let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            let screen = XCUIScreen.main.screenshot()
+            if name == "05-Later" || name == "10-AfterSwipe" {
+                let count = screen.image.cgImage.map(starterPixels) ?? 0
+                print("Dratini pixels at \(name) = \(count)")
+                XCTAssertGreaterThan(count, 25, "Dratini missing from the compact island at \(name)")
+            }
+            let attachment = XCTAttachment(screenshot: screen)
             attachment.name = name
             attachment.lifetime = .keepAlways
             add(attachment)
@@ -87,8 +94,47 @@ final class LiveActivityTests: XCTestCase {
         let online = app.buttons["sprite-1"]
         XCTAssertTrue(online.waitForExistence(timeout: 8))
         online.tap()
+        guard browse.waitForExistence(timeout: 35), start.isHittable else {
+            capture("Online selection failed")
+            return XCTFail("Online selection should return to the player")
+        }
         let selected = app.staticTexts["Bulbasaur"]
-        XCTAssertTrue(selected.waitForExistence(timeout: 35))
-        XCTAssertTrue(browse.exists, "Selecting a remote sprite should dismiss the library.")
+        XCTAssertTrue(selected.waitForExistence(timeout: 5))
+        start.tap()
+        XCTAssertTrue(app.staticTexts["Bulbasaur is live"].waitForExistence(timeout: 10))
+        if end.exists { end.tap() }
     }
+}
+
+/// Count the blue-violet pixels of the starter inside the black island, excluding wallpaper.
+func starterPixels(_ image: CGImage) -> Int {
+    let width = image.width / 2
+    let height = image.height / 14
+    let region = CGRect(x: (image.width - width) / 2, y: 0, width: width, height: height)
+    guard let crop = image.cropping(to: region) else { return 0 }
+    var bytes = [UInt8](repeating: 0, count: width * height * 4)
+    bytes.withUnsafeMutableBytes { raw in
+        let canvas = CGContext(data: raw.baseAddress, width: width, height: height,
+                               bitsPerComponent: 8, bytesPerRow: width * 4,
+                               space: CGColorSpaceCreateDeviceRGB(),
+                               bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        canvas?.draw(crop, in: CGRect(x: 0, y: 0, width: width, height: height))
+    }
+    func black(_ pixel: Int) -> Bool {
+        let i = pixel * 4
+        return max(bytes[i], bytes[i+1], bytes[i+2]) < 15
+    }
+    var count = 0
+    for y in 0..<height {
+        let row = (y * width)..<((y + 1) * width)
+        guard black(row.lowerBound + width / 2),
+              let left = row.first(where: black), let right = row.last(where: black),
+              right - left > width / 3 else { continue }
+        for x in left..<right {
+            let i = x * 4
+            let r = Int(bytes[i]), g = Int(bytes[i+1]), b = Int(bytes[i+2])
+            if b > 115 && b - max(r, g) > 24 && abs(r - g) < 40 { count += 1 }
+        }
+    }
+    return count
 }
