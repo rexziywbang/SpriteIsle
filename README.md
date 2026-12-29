@@ -2,6 +2,10 @@
 
 Choose a pixel sprite, preview its animation, then tap **Let’s Go!** to start a Live Activity. The iPhone 18 Pro shows the sprite on the Dynamic Island. Press and hold to expand it and see its number. The same activity appears on the Lock Screen on iPhone and iPad.
 
+[Verified simulator launch](https://github.com/rexziywbang/SpriteIsle/actions/runs/52549297840) · [Full-resolution iPhone 18 Pro screenshot](Docs/iPhone-18-Pro.png) · [Install on your iPhone](#launch-on-your-iphone)
+
+Xcode 27.1 built the **SpriteIsle** Debug scheme and launched it on iPhone 18 Pro with iOS 27.2. The run checked that the Live Activity extension was embedded. The screenshot shows the app’s own preview. Testing interactions on the system island still requires a separate check.
+
 ## Launch on the iPhone 18 Pro simulator
 
 Use a Mac with [Xcode 27 or later](https://developer.apple.com/xcode/system-requirements), Python 3, and an iOS 27 simulator runtime. Open Xcode once to finish setup. No external packages, backend, signing team or API key are needed for the simulator.
